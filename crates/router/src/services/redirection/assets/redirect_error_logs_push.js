@@ -44,16 +44,6 @@ function parseRoute(url) {
     return new URL("/logs/redirection", url).href;
   }
 
-  /*
-   * Payment-link pages set `window.__REDIRECTION_LOG_MESSAGE_ORIGINS` to the
-   * origins of the frames they embed, so a parent or opener page cannot push
-   * messages into our logs. Redirection forms leave it unset because connector
-   * frames post from origins that are not known up front.
-   */
-  function shouldLogMessage(event) {
-    const allowedOrigins = window.__REDIRECTION_LOG_MESSAGE_ORIGINS;
-    return !Array.isArray(allowedOrigins) || allowedOrigins.includes(event.origin);
-  }
 
 
 async function postLog(log, urlToPost) {
@@ -88,22 +78,8 @@ window.addEventListener("error", (event) => {
     };
     postLog(log, urlToPost);
 });
-  
-window.addEventListener("message", (event) => {
-    if (shouldLogMessage(event)) {
-        let url = window.location.href;
-        let { paymentId, merchantId, attemptId, connector } = parseRoute(url);
-        let urlToPost = getEnvRoute(url);
-        let log = {
-            message: event.data,
-            url,
-            paymentId,
-            merchantId,
-            attemptId,
-            connector,
-        };
-        postLog(log, urlToPost);
-    }
-});
+
+// Only page errors are reported. Messages are not: the checkout's frames post
+// to the page all the time, and their data is not ours to send anywhere.
     
     
