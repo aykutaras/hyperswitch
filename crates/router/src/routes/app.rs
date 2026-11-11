@@ -2344,6 +2344,11 @@ impl Webhooks {
                     .route(web::get().to(receive_network_token_requestor_incoming_webhook))
                     .route(web::put().to(receive_network_token_requestor_incoming_webhook)),
             )
+            // Salt Edge sends every callback of a profile to one URL, so a
+            // profile several merchants share cannot name the merchant in it.
+            .service(web::resource("/saltedge").route(
+                web::post().to(receive_saltedge_incoming_webhook::<webhook_type::OutgoingWebhook>),
+            ))
             .service(
                 web::resource("/{merchant_id}/{connector_id_or_name}")
                     .route(web::post().to(receive_incoming_webhook))
