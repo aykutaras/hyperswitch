@@ -3006,13 +3006,16 @@ async fn payment_response_update_tracker<F: Clone, T: types::Capturable>(
                                 None
                             };
 
-                            // incase of success, update error code and error message
-                            let error_status =
-                                if router_data.status == enums::AttemptStatus::Charged {
-                                    Some(None)
-                                } else {
-                                    None
-                                };
+                            // The connector answered without an error, so an error an earlier
+                            // call left on the attempt no longer applies: clear it unless the
+                            // payment has failed. Clearing it only on Charged left a pending
+                            // payment showing an error from a sync that ran before the payer
+                            // had finished.
+                            let error_status = if router_data.status.is_payment_terminal_failure() {
+                                None
+                            } else {
+                                Some(None)
+                            };
                             // update connector_mandate_details in case of Authorized/Charged Payment Status
                             if matches!(
                                 router_data.status,
