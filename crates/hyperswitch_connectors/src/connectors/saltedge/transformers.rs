@@ -743,15 +743,18 @@ const AWAITING_PAYER: &str =
 /// A payment lookup that Salt Edge answers with `PaymentNotFound`. Salt Edge
 /// keeps a payment whose payer opened the widget and never chose a bank, but
 /// shows it to a Partner only after consent, so the lookup finds nothing. The
-/// payment keeps awaiting the payer instead of failing, with Salt Edge's own
-/// words as the reason. The scheduler's last sync fails it if the payer never
-/// comes back (`expires_unfinished_payment_on_last_sync`). Any other error is
-/// left as it is.
+/// payment keeps awaiting the payer instead of failing. Message and reason both
+/// say so, because the payments API shows the reason in place of the message
+/// when there is one, and Salt Edge's "was not found" would read as a lost
+/// payment. Its own answer stays in the connector event. The scheduler's last
+/// sync fails the payment if the payer never comes back
+/// (`expires_unfinished_payment_on_last_sync`). Any other error is left as it
+/// is.
 pub fn awaiting_payer_when_not_found(mut error: ErrorResponse) -> ErrorResponse {
     if error.code == PAYMENT_NOT_FOUND {
         error.attempt_status = Some(enums::AttemptStatus::AuthenticationPending);
-        error.reason = Some(error.message);
         error.message = AWAITING_PAYER.to_string();
+        error.reason = Some(AWAITING_PAYER.to_string());
     }
     error
 }
@@ -1168,11 +1171,19 @@ mod tests {
             error.attempt_status,
             Some(AttemptStatus::AuthenticationPending)
         );
+        assert_eq!(error.code, "PaymentNotFound");
         assert_eq!(error.message, AWAITING_PAYER);
-        assert_eq!(
-            error.reason.as_deref(),
-            Some("Payment with id: '1' was not found.")
-        );
+    }
+
+    /// The payments API shows the reason ahead of the message, so the reason
+    /// must not be Salt Edge's "was not found".
+    #[test]
+    fn a_payment_salt_edge_does_not_show_gives_the_awaiting_payer_reason() {
+        let error = awaiting_payer_when_not_found(lookup_error(
+            r#"{"error":{"class":"PaymentNotFound","message":"Payment with id: '1' was not found."},"error_class":null,"error_message":null}"#,
+            404,
+        ));
+        assert_eq!(error.reason.as_deref(), Some(AWAITING_PAYER));
     }
 
     #[test]
