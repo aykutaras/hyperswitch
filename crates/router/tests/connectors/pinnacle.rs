@@ -102,7 +102,7 @@ fn payment_data(card_number: &str, minor_amount: i64) -> Option<types::PaymentsA
         amount: minor_amount,
         minor_amount: MinorUnit::new(minor_amount),
         email: Some(Email::from_str("customer@example.com").unwrap()),
-        router_return_url: Some("https://hyperswitch.test/return".to_string()),
+        router_return_url: Some("https://hyperswitch.test/return".to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }
@@ -116,7 +116,7 @@ fn checkout_data(minor_amount: i64) -> Option<types::PaymentsAuthorizeData> {
         minor_amount: MinorUnit::new(minor_amount),
         currency: enums::Currency::EUR,
         email: Some(Email::from_str("customer@example.com").unwrap()),
-        router_return_url: Some("https://hyperswitch.test/return".to_string()),
+        router_return_url: Some("https://hyperswitch.test/return".to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }

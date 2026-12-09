@@ -1884,6 +1884,7 @@ impl Default for ThemeSettings {
                 foreground_color: SafeString::default(),
                 background_color: SafeString::default(),
             },
+            organization_hosts: Default::default(),
         }
     }
 }

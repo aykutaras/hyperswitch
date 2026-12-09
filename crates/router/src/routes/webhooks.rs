@@ -198,7 +198,7 @@ pub async fn receive_network_token_requestor_incoming_webhook(
 /// checks the callback as on `/webhooks/{merchant_id}/{connector_id_or_name}`.
 #[cfg(feature = "v1")]
 #[instrument(skip_all, fields(flow = ?Flow::IncomingWebhookReceive))]
-pub async fn receive_saltedge_incoming_webhook<W: types::OutgoingWebhookType>(
+pub async fn receive_saltedge_incoming_webhook(
     state: web::Data<AppState>,
     req: HttpRequest,
     body: web::Bytes,
@@ -213,7 +213,7 @@ pub async fn receive_saltedge_incoming_webhook<W: types::OutgoingWebhookType>(
             connector: api_models::enums::Connector::Saltedge.to_string(),
         },
         |state, _: (), _, req_state| {
-            webhooks::saltedge_incoming_webhooks_wrapper::<W>(
+            webhooks::saltedge_incoming_webhooks_wrapper(
                 state.to_owned(),
                 req_state,
                 &req,

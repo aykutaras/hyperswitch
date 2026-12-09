@@ -88,7 +88,7 @@ fn payment_data(payment_method_data: PaymentMethodData) -> Option<types::Payment
         minor_amount: MinorUnit::new(1112),
         currency: enums::Currency::EUR,
         email: Some(Email::from_str("customer@example.com").unwrap()),
-        router_return_url: Some("https://hyperswitch.test/return".to_string()),
+        router_return_url: Some("https://hyperswitch.test/return".to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }

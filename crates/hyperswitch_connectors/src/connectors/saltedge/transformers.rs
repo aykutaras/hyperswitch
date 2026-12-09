@@ -420,7 +420,7 @@ pub struct SaltedgeCustomFields {
 
 #[derive(Debug, Serialize)]
 pub struct SaltedgeAttemptOptions {
-    return_to: String,
+    return_to: Secret<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     locale: Option<String>,
     custom_fields: SaltedgeCustomFields,

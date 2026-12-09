@@ -448,7 +448,7 @@ pub struct PaytechPaymentsRequest {
     customer: PaytechCustomer,
     #[serde(skip_serializing_if = "Option::is_none")]
     billing_address: Option<PaytechBillingAddress>,
-    return_url: String,
+    return_url: Secret<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     webhook_url: Option<String>,
 }

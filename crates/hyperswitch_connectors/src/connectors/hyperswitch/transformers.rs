@@ -181,7 +181,7 @@ pub struct HyperswitchPaymentFields {
     amount: MinorUnit,
     currency: enums::Currency,
     capture_method: enums::CaptureMethod,
-    return_url: String,
+    return_url: Secret<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     profile_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -947,9 +947,10 @@ mod tests {
             amount: MinorUnit::new(1050),
             currency: common_enums::Currency::EUR,
             capture_method: common_enums::CaptureMethod::Manual,
-            return_url:
+            return_url: Secret::new(
                 "https://api.brand.example/payments/pay_abc/m/redirect/response/hyperswitch"
                     .to_string(),
+            ),
             profile_id: None,
             billing: None,
             description: None,

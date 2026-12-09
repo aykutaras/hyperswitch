@@ -790,8 +790,12 @@ impl EmailData for ApiKeyExpiryReminder {
             expires_in: self.expires_in,
             api_key_name: self.api_key_name.clone(),
             prefix: self.prefix.clone(),
-            entity_name: self.theme_config.entity_name.clone(),
-            entity_logo_url: self.theme_config.entity_logo_url.clone(),
+            entity_name: self.theme_config.entity_name.clone().into_inner(),
+            entity_logo_url: self
+                .theme_config
+                .entity_logo_url
+                .get_string_repr()
+                .to_string(),
         });
 
         Ok(EmailContents {
@@ -811,17 +815,21 @@ pub struct WelcomeToCommunity {
 impl EmailData for WelcomeToCommunity {
     async fn get_email_data(&self, _base_url: &str) -> CustomResult<EmailContents, EmailError> {
         let body = html::get_html_body(EmailBody::WelcomeToCommunity {
-            entity_name: self.theme_config.entity_name.clone(),
-            entity_logo_url: self.theme_config.entity_logo_url.clone(),
-            primary_color: self.theme_config.primary_color.clone(),
-            background_color: self.theme_config.background_color.clone(),
-            foreground_color: self.theme_config.foreground_color.clone(),
+            entity_name: self.theme_config.entity_name.clone().into_inner(),
+            entity_logo_url: self
+                .theme_config
+                .entity_logo_url
+                .get_string_repr()
+                .to_string(),
+            primary_color: self.theme_config.primary_color.clone().into_inner(),
+            background_color: self.theme_config.background_color.clone().into_inner(),
+            foreground_color: self.theme_config.foreground_color.clone().into_inner(),
         });
 
         Ok(EmailContents {
             subject: format!(
                 "Thank you for signing up on {} Dashboard!",
-                self.theme_config.entity_name
+                self.theme_config.entity_name.as_str()
             ),
             body: external_services::email::IntermediateString::new(body),
             recipients: self.recipient_email.clone().into_inner().into(),

@@ -167,7 +167,7 @@ pub async fn network_token_incoming_webhooks_wrapper(
 /// changes) is acknowledged and ignored, as that flow does.
 #[cfg(feature = "v1")]
 #[instrument(skip_all)]
-pub async fn saltedge_incoming_webhooks_wrapper<W: types::OutgoingWebhookType>(
+pub async fn saltedge_incoming_webhooks_wrapper(
     state: SessionState,
     req_state: ReqState,
     req: &actix_web::HttpRequest,
@@ -240,7 +240,7 @@ pub async fn saltedge_incoming_webhooks_wrapper<W: types::OutgoingWebhookType>(
         .authenticate_and_fetch(req.headers(), &state)
         .await?;
 
-    Box::pin(incoming_webhooks_wrapper::<W>(
+    Box::pin(incoming_webhooks_wrapper(
         state,
         req_state,
         req,

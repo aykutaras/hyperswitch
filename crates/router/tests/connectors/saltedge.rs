@@ -108,7 +108,7 @@ fn open_banking(currency: enums::Currency) -> Option<types::PaymentsAuthorizeDat
         amount: 1112,
         minor_amount: MinorUnit::new(1112),
         currency,
-        router_return_url: Some("https://hyperswitch.test/return".to_string()),
+        router_return_url: Some("https://hyperswitch.test/return".to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }

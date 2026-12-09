@@ -102,7 +102,7 @@ fn payment_data(
         minor_amount: MinorUnit::new(minor_amount),
         capture_method: Some(capture_method),
         email: Some(Email::from_str("customer@brand.example").unwrap()),
-        router_return_url: Some(RETURN_URL.to_string()),
+        router_return_url: Some(RETURN_URL.to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }
@@ -118,7 +118,7 @@ fn card_redirect_data(minor_amount: i64) -> Option<types::PaymentsAuthorizeData>
         amount: minor_amount,
         minor_amount: MinorUnit::new(minor_amount),
         email: Some(Email::from_str("customer@brand.example").unwrap()),
-        router_return_url: Some(RETURN_URL.to_string()),
+        router_return_url: Some(RETURN_URL.to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }
@@ -131,7 +131,7 @@ fn klarna_data(minor_amount: i64) -> Option<types::PaymentsAuthorizeData> {
         amount: minor_amount,
         minor_amount: MinorUnit::new(minor_amount),
         email: Some(Email::from_str("customer@brand.example").unwrap()),
-        router_return_url: Some(RETURN_URL.to_string()),
+        router_return_url: Some(RETURN_URL.to_string().into()),
         ..utils::PaymentAuthorizeType::default().0
     })
 }

@@ -727,10 +727,12 @@ impl PaymentLinkDefaultLook {
     /// From a theme's email colour and logo, each kept only when set.
     pub fn from_theme(theme: Option<&diesel_models::user::theme::Theme>) -> Self {
         let default = Self::default();
-        let set = |value: Option<&String>| value.filter(|value| !value.is_empty()).cloned();
+        let set = |value: Option<&str>| value.filter(|value| !value.is_empty()).map(str::to_string);
         Self {
-            theme: set(theme.map(|theme| &theme.email_primary_color)).unwrap_or(default.theme),
-            logo: set(theme.map(|theme| &theme.email_entity_logo_url)).unwrap_or(default.logo),
+            theme: set(theme.map(|theme| theme.email_primary_color.as_str()))
+                .unwrap_or(default.theme),
+            logo: set(theme.map(|theme| theme.email_entity_logo_url.get_string_repr()))
+                .unwrap_or(default.logo),
         }
     }
 }

@@ -98,7 +98,7 @@ pub struct PinnacleCardPaymentRequest {
     expiry_year: Secret<String>,
     cvv: Secret<String>,
     reference_no: String,
-    return_url: String,
+    return_url: Secret<String>,
     amount: StringMajorUnit,
     currency: enums::Currency,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -115,7 +115,7 @@ pub struct PinnacleCardPaymentRequest {
 #[serde(rename_all = "camelCase")]
 pub struct PinnacleCheckoutRequest {
     reference_no: String,
-    return_url: String,
+    return_url: Secret<String>,
     amount: StringMajorUnit,
     currency: enums::Currency,
     #[serde(flatten)]
@@ -722,7 +722,7 @@ mod tests {
     fn the_checkout_request_carries_the_payer_but_no_card() {
         let request = PinnaclePaymentsRequest::Checkout(PinnacleCheckoutRequest {
             reference_no: "pay_abc_1".to_string(),
-            return_url: "https://hs-api.example/payments/pay_abc/redirect".to_string(),
+            return_url: Secret::new("https://hs-api.example/payments/pay_abc/redirect".to_string()),
             amount: StringMajorUnitForConnector
                 .convert(MinorUnit::new(1050), Currency::EUR)
                 .unwrap(),
