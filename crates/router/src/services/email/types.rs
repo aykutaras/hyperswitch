@@ -974,18 +974,30 @@ impl EmailData for AnalyticsReportEmail {
 
 #[cfg(test)]
 mod tests {
+    use common_types::primitive_wrappers::SafeString;
+    use common_utils::types::Url;
+
     use super::*;
+    use crate::consts;
 
     const ENTITY_NAME: &str = "Acme Pay";
     const ENTITY_LOGO_URL: &str = "https://assets.example.com/acme-pay-logo.png";
 
+    #[allow(clippy::expect_used)]
+    fn safe(value: &str) -> SafeString {
+        SafeString::from_string_slice(value).expect("Failed to create a test theme value")
+    }
+
+    #[allow(clippy::expect_used)]
     fn theme_config() -> EmailThemeConfig {
         EmailThemeConfig {
-            entity_name: ENTITY_NAME.to_string(),
-            entity_logo_url: ENTITY_LOGO_URL.to_string(),
-            primary_color: "#006DF9".to_string(),
-            foreground_color: "#111326".to_string(),
-            background_color: "#FFFFFF".to_string(),
+            entity_name: safe(ENTITY_NAME),
+            entity_logo_url: Url::wrap(
+                url::Url::parse(ENTITY_LOGO_URL).expect("Failed to parse the test logo URL"),
+            ),
+            primary_color: safe("#006DF9"),
+            foreground_color: safe("#111326"),
+            background_color: safe("#FFFFFF"),
         }
     }
 
